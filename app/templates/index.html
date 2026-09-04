@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }} | Intelligent ATS & Career AI</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <!-- Google Font: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        accent: {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        }
+                    },
+                    boxShadow: {
+                        'glow': '0 0 25px -5px rgba(99, 102, 241, 0.3)',
+                        'glow-cyan': '0 0 25px -5px rgba(6, 182, 212, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-[#0b0f19] text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-brand-500 selection:text-white relative overflow-x-hidden">
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+    <!-- Background Radial Glow Accents -->
+    <div class="fixed top-0 left-1/4 w-96 h-96 bg-brand-600/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+    <div class="fixed top-1/3 right-10 w-96 h-96 bg-accent-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <!-- Top Navigation Header -->
+    <header class="border-b border-slate-800/80 bg-[#0b0f19]/80 backdrop-blur-md sticky top-0 z-40 transition">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            
+            <!-- Brand Logo -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('analyzerTab')">
+                <div class="relative flex items-center justify-center">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-indigo-500 to-accent-400 flex items-center justify-center shadow-glow">
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <path d="M10 13l2 2 4-4"/>
+                            <circle cx="17" cy="5" r="2" fill="#22d3ee" stroke="none"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <h1 class="text-base font-extrabold bg-gradient-to-r from-white via-slate-100 to-brand-400 bg-clip-text text-transparent tracking-tight">AI Resume Analyzer</h1>
+                        <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/30">v1.0 Pro</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 flex items-center space-x-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 -ml-3"></span>
+                        <span>FastAPI ATS Engine &bull; SQLite Persistence</span>
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Quick Links / Actions -->
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <a href="/docs" target="_blank" class="text-xs font-semibold px-3 py-2 rounded-xl border border-slate-700/80 bg-slate-800/60 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center space-x-1.5 shadow-sm">
+                    <i data-lucide="file-code" class="w-3.5 h-3.5 text-accent-400"></i>
+                    <span class="hidden sm:inline">Swagger API</span>
+                </a>
+                <a href="/redoc" target="_blank" class="text-xs font-semibold px-3 py-2 rounded-xl border border-slate-700/80 bg-slate-800/60 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center space-x-1.5 shadow-sm">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-400"></i>
+                    <span class="hidden sm:inline">ReDoc</span>
+                </a>
+                <button onclick="triggerQuickDemo()" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-accent-500 hover:from-brand-500 hover:to-accent-400 text-white shadow-glow transition flex items-center space-x-1.5 transform active:scale-95">
+                    <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                    <span>Quick Demo</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-6">
+
+        <!-- Top Dynamic Stats KPI Row -->
+        <div id="statsBar" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-slate-800/40 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-4 flex items-center space-x-4 transition hover:bg-slate-800/60">
+                <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 flex items-center justify-center shadow-sm">
+                    <i data-lucide="file-text" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] text-slate-400 uppercase font-semibold tracking-wider">Candidate Resumes</p>
+                    <p id="statTotalResumes" class="text-2xl font-extrabold text-white">0</p>
+                </div>
+            </div>
+            <div class="bg-slate-800/40 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-4 flex items-center space-x-4 transition hover:bg-slate-800/60">
+                <div class="w-12 h-12 rounded-xl bg-accent-500/10 border border-accent-500/20 text-accent-400 flex items-center justify-center shadow-sm">
+                    <i data-lucide="briefcase" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] text-slate-400 uppercase font-semibold tracking-wider">Job Openings</p>
+                    <p id="statTotalJobs" class="text-2xl font-extrabold text-white">0</p>
+                </div>
+            </div>
+            <div class="bg-slate-800/40 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-4 flex items-center space-x-4 transition hover:bg-slate-800/60">
+                <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center shadow-sm">
+                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] text-slate-400 uppercase font-semibold tracking-wider">AI Match Reports</p>
+                    <p id="statTotalAnalyses" class="text-2xl font-extrabold text-white">0</p>
+                </div>
+            </div>
+            <div class="bg-slate-800/40 border border-slate-800 hover:border-slate-700/80 rounded-2xl p-4 flex items-center space-x-4 transition hover:bg-slate-800/60">
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center shadow-sm">
+                    <i data-lucide="award" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] text-slate-400 uppercase font-semibold tracking-wider">Avg Match Rate</p>
+                    <p id="statAvgScore" class="text-2xl font-extrabold text-emerald-400">0%</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs Bar -->
+        <div class="border-b border-slate-800 flex space-x-4 sm:space-x-8 overflow-x-auto pb-px">
+            <button onclick="switchTab('analyzerTab')" id="tabBtn-analyzerTab" class="tab-btn active pb-3 text-sm font-bold text-brand-400 border-b-2 border-brand-500 flex items-center space-x-2 transition whitespace-nowrap">
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+                <span>AI Match & ATS Analyzer</span>
+            </button>
+            <button onclick="switchTab('resumesTab')" id="tabBtn-resumesTab" class="tab-btn pb-3 text-sm font-semibold text-slate-400 hover:text-slate-200 flex items-center space-x-2 transition whitespace-nowrap">
+                <i data-lucide="folder-user" class="w-4 h-4"></i>
+                <span>Candidates (<span id="resumesCountBadge">0</span>)</span>
+            </button>
+            <button onclick="switchTab('jobsTab')" id="tabBtn-jobsTab" class="tab-btn pb-3 text-sm font-semibold text-slate-400 hover:text-slate-200 flex items-center space-x-2 transition whitespace-nowrap">
+                <i data-lucide="layers" class="w-4 h-4"></i>
+                <span>Job Openings (<span id="jobsCountBadge">0</span>)</span>
+            </button>
+            <button onclick="switchTab('reportsTab')" id="tabBtn-reportsTab" class="tab-btn pb-3 text-sm font-semibold text-slate-400 hover:text-slate-200 flex items-center space-x-2 transition whitespace-nowrap">
+                <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                <span>Saved Reports</span>
+            </button>
+        </div>
+
+        <!-- ==================== TAB 1: AI ANALYZER & MATCHER ==================== -->
+        <div id="analyzerTab" class="tab-content space-y-6">
+            
+            <!-- Quick Demo Prompts Banner -->
+            <div class="bg-gradient-to-r from-brand-900/40 via-slate-800/60 to-accent-950/30 border border-brand-500/20 rounded-2xl p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center font-bold">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold text-slate-200">1-Click Test Scenarios</h3>
+                        <p class="text-[11px] text-slate-400">Load ready-to-test candidate profiles and job descriptions instantly:</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="loadScenario('swe')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition flex items-center space-x-1.5">
+                        <span>💻 Senior Python / FastAPI</span>
+                    </button>
+                    <button onclick="loadScenario('ds')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition flex items-center space-x-1.5">
+                        <span>🤖 Data Scientist / AI</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Left Column: Step 1 - Resume Input -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-xs font-bold uppercase tracking-wider text-brand-400 flex items-center space-x-2">
+                                <span class="w-5 h-5 rounded-full bg-brand-500/20 text-brand-400 flex items-center justify-center text-[10px]">1</span>
+                                <span>Candidate Resume</span>
+                            </h2>
+                            <span class="text-[11px] text-slate-400 font-medium">PDF &bull; DOCX &bull; TXT</span>
+                        </div>
+
+                        <!-- Drag and drop uploader -->
+                        <div id="dropzone" class="border-2 border-dashed border-slate-700 hover:border-brand-500 rounded-2xl p-6 text-center cursor-pointer transition bg-slate-900/50 group">
+                            <input type="file" id="fileInput" class="hidden" accept=".pdf,.docx,.txt">
+                            <div class="w-12 h-12 rounded-2xl bg-slate-800 group-hover:bg-brand-600/20 text-slate-400 group-hover:text-brand-400 mx-auto flex items-center justify-center transition shadow-sm">
+                                <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                            </div>
+                            <p class="mt-3 text-sm font-bold text-slate-200">Drop your resume here, or <span class="text-brand-400 underline">browse</span></p>
+                            <p class="text-xs text-slate-500 mt-1">Automatic contact, sections & skills extraction</p>
+                        </div>
+
+                        <!-- Selected Resume Card (Appears upon select/upload) -->
+                        <div id="selectedResumeCard" class="hidden bg-slate-900/90 border border-brand-500/40 rounded-xl p-3.5 flex items-center justify-between shadow-sm">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center font-bold">
+                                    <i data-lucide="file-check" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p id="selectedCandidateName" class="text-sm font-bold text-white">Alex Morgan</p>
+                                    <p id="selectedCandidateDetails" class="text-xs text-slate-400">alex@email.com &bull; 15 skills detected</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button onclick="previewCurrentResume()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">View Details</button>
+                                <button onclick="clearSelectedResume()" class="text-xs text-rose-400 hover:text-rose-300 p-1">&times;</button>
+                            </div>
+                        </div>
+
+                        <!-- Candidate Select Dropdown -->
+                        <div class="pt-2 border-t border-slate-800/60">
+                            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Or choose an existing candidate:</label>
+                            <select id="resumeSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-brand-500 transition">
+                                <option value="">-- Select uploaded candidate --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Step 2 - Job Description -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-xs font-bold uppercase tracking-wider text-accent-400 flex items-center space-x-2">
+                                <span class="w-5 h-5 rounded-full bg-accent-500/20 text-accent-400 flex items-center justify-center text-[10px]">2</span>
+                                <span>Target Job Description</span>
+                            </h2>
+                            <span class="text-[11px] text-slate-400 font-medium">Requirements Match</span>
+                        </div>
+
+                        <!-- Saved Job Select -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Select a saved Job Opening:</label>
+                            <select id="jobSelect" onchange="handleJobSelectChange()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-accent-500 transition">
+                                <option value="">-- Custom Job Description (Write below) --</option>
+                            </select>
+                        </div>
+
+                        <!-- Custom Job Text Area -->
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <label class="text-xs font-semibold text-slate-400">Target Role Title & Details:</label>
+                                <button onclick="loadSampleJob()" class="text-xs text-brand-400 hover:underline">Insert Sample Job</button>
+                            </div>
+                            <input type="text" id="customJobTitle" placeholder="e.g. Senior Full-Stack Python / FastAPI Engineer" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-accent-500">
+                            <textarea id="customJobText" rows="6" placeholder="Paste the complete job description, required technical stack, qualifications, and responsibilities here..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-accent-500"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trigger Match Button -->
+            <div class="flex justify-center pt-2">
+                <button id="btnRunAnalysis" onclick="runAnalysis()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 to-accent-500 hover:from-brand-500 hover:to-accent-400 text-white font-extrabold text-sm shadow-glow flex items-center space-x-2.5 transform active:scale-95 transition">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    <span>Run AI Match & ATS Scoring</span>
+                </button>
+            </div>
+
+            <!-- ==================== ANALYSIS RESULTS CONTAINER ==================== -->
+            <div id="resultsContainer" class="hidden space-y-6 pt-4">
+                
+                <!-- Main Score Summary Banner -->
+                <div class="bg-gradient-to-r from-slate-800/90 via-slate-800/80 to-brand-950/40 border border-slate-700 rounded-3xl p-6 shadow-xl">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                        
+                        <!-- Left Candidate & Role Metadata -->
+                        <div class="space-y-2 text-center md:text-left">
+                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-500/20 text-brand-300 border border-brand-500/40" id="resultAnalysisMode">✨ AI Enhanced ATS</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-700 text-slate-300" id="resultGradeBadge">A+ Excellent Match</span>
+                                <span class="text-xs text-slate-400" id="resultDate">Just now</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white" id="resultCandidateName">Alex Morgan</h2>
+                            <p class="text-sm text-slate-300">Target Position: <span id="resultJobTitle" class="font-bold text-accent-400">Senior Full-Stack Engineer</span></p>
+                        </div>
+
+                        <!-- Right Radial Score Gauge & Actions -->
+                        <div class="flex flex-col sm:flex-row items-center gap-6">
+                            <!-- Radial Score Circle -->
+                            <div class="relative w-32 h-32 flex items-center justify-center">
+                                <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                                    <path class="text-slate-700/60" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path id="scoreCircle" class="text-emerald-500 transition-all duration-1000 ease-out" stroke-dasharray="0, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                </svg>
+                                <div class="absolute flex flex-col items-center">
+                                    <span id="overallScoreText" class="text-3xl font-black text-white">0%</span>
+                                    <span class="text-[9px] uppercase font-bold text-slate-400 tracking-wider">ATS Score</span>
+                                </div>
+                            </div>
+
+                            <!-- Export & Share Buttons -->
+                            <div class="flex flex-col space-y-2">
+                                <button onclick="copyAiSummary()" class="px-3.5 py-2 rounded-xl bg-slate-700/80 hover:bg-slate-600 text-xs font-semibold text-slate-200 transition flex items-center space-x-1.5">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Copy Feedback</span>
+                                </button>
+                                <button onclick="downloadReportMarkdown()" class="px-3.5 py-2 rounded-xl bg-slate-700/80 hover:bg-slate-600 text-xs font-semibold text-slate-200 transition flex items-center space-x-1.5">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    <span>Export Report</span>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Category Breakdown Progress Bars -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-slate-700/60">
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-slate-400">Hard Skills (40%)</span>
+                                <span id="catSkillsScore" class="text-brand-300 font-bold">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden">
+                                <div id="barSkills" class="bg-brand-500 h-2 rounded-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-slate-400">Experience Alignment (30%)</span>
+                                <span id="catExpScore" class="text-accent-300 font-bold">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden">
+                                <div id="barExp" class="bg-accent-500 h-2 rounded-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-slate-400">ATS Formatting (15%)</span>
+                                <span id="catFormatScore" class="text-emerald-300 font-bold">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden">
+                                <div id="barFormat" class="bg-emerald-500 h-2 rounded-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-slate-400">Action Verbs & Impact (15%)</span>
+                                <span id="catVerbScore" class="text-purple-300 font-bold">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden">
+                                <div id="barVerb" class="bg-purple-500 h-2 rounded-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive AI Critique Box -->
+                <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-6 space-y-3 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-brand-400 flex items-center space-x-2">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Executive AI Verdict & Recruiter Analysis</span>
+                        </h4>
+                        <button onclick="copyAiSummary()" class="text-xs text-slate-400 hover:text-brand-400 transition flex items-center space-x-1">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                    <div id="aiSummaryContent" class="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line bg-slate-900/60 p-4 rounded-xl border border-slate-800 font-normal">
+                    </div>
+                </div>
+
+                <!-- Skills Matrix (Matched vs Missing) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Matched Skills -->
+                    <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-5 space-y-3 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-bold text-emerald-400 flex items-center space-x-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                <span>Matching Verified Skills (<span id="countMatchingSkills">0</span>)</span>
+                            </h4>
+                            <span class="text-[10px] text-emerald-400/80 font-semibold uppercase px-2 py-0.5 bg-emerald-500/10 rounded-full">ATS Matched</span>
+                        </div>
+                        <div id="matchingSkillsList" class="flex flex-wrap gap-2 pt-1"></div>
+                    </div>
+
+                    <!-- Missing Skills -->
+                    <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-5 space-y-3 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-bold text-rose-400 flex items-center space-x-2">
+                                <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                                <span>Missing Target Skills (<span id="countMissingSkills">0</span>)</span>
+                            </h4>
+                            <span class="text-[10px] text-rose-400/80 font-semibold uppercase px-2 py-0.5 bg-rose-500/10 rounded-full">Gap Priority</span>
+                        </div>
+                        <div id="missingSkillsList" class="flex flex-wrap gap-2 pt-1"></div>
+                    </div>
+                </div>
+
+                <!-- Strengths & Suggestions -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-5 space-y-3 shadow-sm">
+                        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center space-x-2">
+                            <i data-lucide="thumbs-up" class="w-4 h-4 text-emerald-400"></i>
+                            <span>Key Profile Strengths</span>
+                        </h4>
+                        <ul id="strengthsList" class="space-y-2 text-xs text-slate-300"></ul>
+                    </div>
+
+                    <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-5 space-y-3 shadow-sm">
+                        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center space-x-2">
+                            <i data-lucide="lightbulb" class="w-4 h-4 text-amber-400"></i>
+                            <span>ATS Optimization Suggestions</span>
+                        </h4>
+                        <ul id="suggestionsList" class="space-y-2 text-xs text-slate-300"></ul>
+                    </div>
+                </div>
+
+                <!-- Bullet Point Enhancer (XYZ Formula) -->
+                <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-purple-400 flex items-center space-x-2">
+                            <i data-lucide="wand-2" class="w-4 h-4"></i>
+                            <span>Actionable Bullet Point Rewrites (Google XYZ Formula)</span>
+                        </h4>
+                        <span class="text-[11px] text-slate-400">Accomplished [X] as measured by [Y], by doing [Z]</span>
+                    </div>
+                    <div id="bulletImprovementsList" class="space-y-4"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== TAB 2: CANDIDATES DATABASE ==================== -->
+        <div id="resumesTab" class="tab-content hidden space-y-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base font-bold text-white">Parsed Candidate Resumes</h2>
+                    <p class="text-xs text-slate-400">Manage uploaded resumes, contact info, and extracted skills</p>
+                </div>
+                <button onclick="document.getElementById('fileInput').click()" class="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 transition shadow-sm">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Upload New Resume</span>
+                </button>
+            </div>
+
+            <div class="bg-slate-800/40 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-300">
+                        <thead class="bg-slate-800/80 text-slate-400 font-semibold border-b border-slate-700">
+                            <tr>
+                                <th class="p-4">Candidate Name</th>
+                                <th class="p-4">Format</th>
+                                <th class="p-4">Email</th>
+                                <th class="p-4">Skills Extracted</th>
+                                <th class="p-4">Date</th>
+                                <th class="p-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resumesTableBody" class="divide-y divide-slate-800"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 3: JOB OPENINGS ==================== -->
+        <div id="jobsTab" class="tab-content hidden space-y-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base font-bold text-white">Job Openings & Role Profiles</h2>
+                    <p class="text-xs text-slate-400">Manage target job descriptions and automated skill requirements</p>
+                </div>
+                <button onclick="openCreateJobModal()" class="px-4 py-2 bg-accent-600 hover:bg-accent-500 text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 transition shadow-sm">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Add Job Opening</span>
+                </button>
+            </div>
+
+            <div id="jobsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <!-- ==================== TAB 4: SAVED REPORTS ==================== -->
+        <div id="reportsTab" class="tab-content hidden space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-white">Match Reports Archive</h2>
+                    <p class="text-xs text-slate-400">Historical ATS scoring evaluations and candidate matches</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-800/40 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-300">
+                        <thead class="bg-slate-800/80 text-slate-400 font-semibold border-b border-slate-700">
+                            <tr>
+                                <th class="p-4">Candidate</th>
+                                <th class="p-4">Target Job</th>
+                                <th class="p-4">Overall Score</th>
+                                <th class="p-4">Skills Match</th>
+                                <th class="p-4">Mode</th>
+                                <th class="p-4">Date</th>
+                                <th class="p-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportsTableBody" class="divide-y divide-slate-800"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Candidate Resume Preview Modal -->
+    <div id="resumePreviewModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-800 border border-slate-700 rounded-3xl max-w-2xl w-full p-6 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-700">
+                <div>
+                    <h3 id="modalCandidateName" class="text-base font-bold text-white">Candidate Details</h3>
+                    <p id="modalCandidateMeta" class="text-xs text-slate-400"></p>
+                </div>
+                <button onclick="closeResumePreviewModal()" class="text-slate-400 hover:text-white text-lg p-1">&times;</button>
+            </div>
+            <div class="space-y-4 overflow-y-auto flex-1 pr-1 text-xs">
+                <div>
+                    <h4 class="font-bold text-brand-400 uppercase tracking-wider text-[11px] mb-1.5">Extracted Skills</h4>
+                    <div id="modalCandidateSkills" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-300 uppercase tracking-wider text-[11px] mb-1.5">Parsed Resume Text</h4>
+                    <pre id="modalCandidateRawText" class="p-3.5 bg-slate-900 rounded-xl border border-slate-700/80 text-slate-300 whitespace-pre-wrap font-mono text-[11px] max-h-60 overflow-y-auto leading-relaxed"></pre>
+                </div>
+            </div>
+            <div class="flex justify-end pt-2 border-t border-slate-700">
+                <button onclick="closeResumePreviewModal()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-xl text-xs font-semibold">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Job Modal -->
+    <div id="jobModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-800 border border-slate-700 rounded-3xl max-w-xl w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-white">Create New Job Opening</h3>
+                <button onclick="closeCreateJobModal()" class="text-slate-400 hover:text-white text-lg">&times;</button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-slate-400 font-medium mb-1">Job Title *</label>
+                    <input type="text" id="modalJobTitle" placeholder="e.g. Senior Backend Engineer (Python/FastAPI)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-slate-200">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-400 font-medium mb-1">Company</label>
+                        <input type="text" id="modalJobCompany" placeholder="e.g. CloudScale AI" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-slate-200">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 font-medium mb-1">Experience Level</label>
+                        <select id="modalJobLevel" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-slate-200">
+                            <option value="Entry-Level">Entry-Level</option>
+                            <option value="Mid-Level">Mid-Level</option>
+                            <option value="Senior" selected>Senior</option>
+                            <option value="Lead/Principal">Lead/Principal</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-slate-400 font-medium mb-1">Job Description & Requirements *</label>
+                    <textarea id="modalJobDesc" rows="6" placeholder="Paste requirements, stack, and responsibilities..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-slate-200"></textarea>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-3 pt-2">
+                <button onclick="closeCreateJobModal()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-xl text-xs font-semibold">Cancel</button>
+                <button onclick="submitNewJob()" class="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-xl text-xs font-bold">Save Job Opening</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

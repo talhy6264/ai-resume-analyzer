@@ -1,0 +1,14 @@
+
+    Jane Doe
+    jane.doe@example.com | +1 555-987-6543 | linkedin.com/in/janedoe
+    
+    Summary:
+    Experienced developer with background in Python, FastAPI, and SQL.
+    
+    Work Experience:
+    Software Developer at Startup (2021-2024)
+    - Developed backend APIs with FastAPI and Docker.
+    
+    Skills:
+    Python, FastAPI, Docker, PostgreSQL, Git
+    

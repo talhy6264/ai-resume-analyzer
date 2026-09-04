@@ -1,0 +1,28 @@
+Samantha Vance
+New York, NY | samantha.vance@datascience.io | +1 (555) 876-5432
+LinkedIn: linkedin.com/in/samanthavance-ai | GitHub: github.com/samanthavance
+
+PROFESSIONAL SUMMARY
+Lead Data Scientist and Machine Learning Engineer with 5+ years of experience developing predictive analytics, NLP pipelines, and generative AI solutions in production. Experienced in PyTorch, Scikit-Learn, BigQuery, and Large Language Models.
+
+TECHNICAL SKILLS
+- Programming: Python, R, SQL, C++
+- AI & ML: Machine Learning, Deep Learning, PyTorch, TensorFlow, Scikit-Learn, NLP, Large Language Models (LLM), Computer Vision
+- Data Science & Engineering: Pandas, NumPy, BigQuery, Data Engineering, Apache Spark, Airflow
+- Cloud & MLOps: Google Cloud (GCP), AWS, Docker, Git, CI/CD, FastAPI
+
+WORK EXPERIENCE
+
+Lead Data Scientist | FinTech Intelligence | 2021 – Present
+- Spearheaded the design and deployment of customer churn prediction models using PyTorch and Scikit-Learn, reducing annual customer attrition by 18%.
+- Developed an enterprise RAG pipeline utilizing Large Language Models (LLM) and vector search, saving analyst teams 25 hours per week.
+- Built automated ETL data pipelines in Google Cloud (GCP) and BigQuery processing 10TB+ daily transaction data.
+- Deployed model inference microservices via FastAPI and Docker on Cloud Run.
+
+Data Scientist | HealthAnalytics Corp | 2019 – 2021
+- Engineered natural language processing (NLP) models to extract clinical entities from medical transcripts with 94% precision.
+- Built data exploration dashboards using Python, Pandas, and Streamlit for executive stakeholders.
+
+EDUCATION
+Master of Science in Data Science | Columbia University | 2017 – 2019
+Bachelor of Science in Statistics | University of Michigan | 2013 – 2017

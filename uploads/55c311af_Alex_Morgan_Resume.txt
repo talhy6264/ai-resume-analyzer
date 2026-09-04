@@ -1,0 +1,36 @@
+Alex Morgan
+San Francisco, CA | alex.morgan@email.com | +1 (555) 234-5678
+LinkedIn: linkedin.com/in/alexmorgan-dev | GitHub: github.com/alexmorgan-dev
+
+PROFESSIONAL SUMMARY
+Senior Software Engineer with 6+ years of full-stack engineering experience specializing in high-performance Python backends, FastAPI, distributed microservices, and modern cloud architectures. Proven track record of scaling REST APIs, optimizing relational databases, and leading agile engineering teams.
+
+TECHNICAL SKILLS
+- Programming Languages: Python, JavaScript, TypeScript, SQL, Bash
+- Backend & Frameworks: FastAPI, Django, Flask, Node.js, Express.js, Celery, REST API, GraphQL
+- Databases & Caching: PostgreSQL, Redis, MySQL, SQLite, SQLAlchemy
+- Cloud & DevOps: AWS (EC2, S3, Lambda, ECS), Docker, Kubernetes, CI/CD (GitHub Actions), Terraform, Linux, Nginx
+- Frontend: React, Next.js, Tailwind CSS, HTML5, CSS3, Redux
+- Testing & Tools: Pytest, Jest, Git, Agile/Scrum, System Design, Unit Testing
+
+WORK EXPERIENCE
+
+Senior Software Engineer | CloudScale Tech | 2022 – Present
+- Architected and deployed scalable backend microservices using FastAPI, Python, and PostgreSQL, supporting 500,000+ daily active users.
+- Optimized slow SQL queries and implemented Redis caching, reducing API response latency by 45% (from 320ms to 175ms).
+- Spearheaded migration of legacy monolith to containerized Docker and Kubernetes on AWS ECS, improving deployment frequency by 4x.
+- Built comprehensive automated testing pipelines with Pytest and GitHub Actions, achieving 92% code coverage.
+- Mentored 4 junior engineers and facilitated weekly agile sprints and architectural design reviews.
+
+Software Engineer | NovaPay Systems | 2019 – 2022
+- Developed secure payment processing REST APIs handling $12M+ monthly transaction volume using Python, Django, and PostgreSQL.
+- Integrated third-party webhooks and payment gateways with resilient retry mechanisms and Celery background workers.
+- Designed responsive front-end dashboard modules using React, TypeScript, and Tailwind CSS.
+- Automated infrastructure provisioning using Terraform and Docker containers.
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of California, Berkeley | 2015 – 2019
+
+CERTIFICATIONS
+- AWS Certified Solutions Architect – Associate

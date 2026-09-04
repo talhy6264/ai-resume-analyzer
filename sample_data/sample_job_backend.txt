@@ -1,0 +1,22 @@
+Title: Senior Full-Stack Python & FastAPI Engineer
+Company: CloudScale AI
+Experience Level: Senior
+Department: Backend Engineering
+
+Job Description:
+We are seeking a Senior Full-Stack Software Engineer to lead the architecture and development of our next-generation cloud services. You will design, build, and scale mission-critical backend microservices, real-time data pipelines, and responsive user interfaces.
+
+Key Responsibilities:
+- Design and maintain highly available REST APIs and asynchronous background tasks using FastAPI, Python, and PostgreSQL.
+- Architect caching layers using Redis to optimize response times and handle high concurrency.
+- Deploy and manage containerized microservices on AWS using Docker, Kubernetes, and Terraform.
+- Collaborate with frontend teams to integrate APIs with modern React, TypeScript, and Tailwind CSS interfaces.
+- Write robust automated unit and integration tests using Pytest, enforcing high test coverage and CI/CD quality standards.
+- Mentor junior engineers and participate in agile sprints, system design reviews, and technical architecture sessions.
+
+Required Skills & Qualifications:
+- 5+ years of software development experience with Python, FastAPI, Django, or Flask.
+- Strong proficiency with PostgreSQL, SQL, Redis, and SQLAlchemy.
+- Solid background in AWS cloud infrastructure, Docker, Kubernetes, and CI/CD automation.
+- Experience with frontend web development using React, TypeScript, and Tailwind CSS.
+- Familiarity with Automated Testing (Pytest), Git, and System Design principles.

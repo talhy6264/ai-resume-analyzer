@@ -1,0 +1,12 @@
+
+    Mark R.
+    mark.r@example.com | +1 555-333-2222
+    
+    Experience:
+    Backend Engineer | Cloud Solutions
+    - Architected microservices with Python and FastAPI.
+    - Deployed Docker containers to production.
+    
+    Skills:
+    Python, FastAPI, Docker
+    

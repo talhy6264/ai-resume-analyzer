@@ -1,0 +1,72 @@
+/* Modern Styling for AI Resume Analyzer */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    color-scheme: dark;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #0b0f19;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #0b0f19;
+}
+::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+}
+
+/* Toast Animations */
+@keyframes slideInUp {
+    from {
+        transform: translateY(100%) scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
+
+.toast {
+    animation: slideInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast-fadeout {
+    animation: fadeOut 0.3s ease-out forwards;
+}
+
+/* Pulse animation for analyzing */
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 15px -2px rgba(99, 102, 241, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 30px 4px rgba(6, 182, 212, 0.6);
+    }
+}
+
+.analyzing-pulse {
+    animation: pulseGlow 1.8s infinite ease-in-out;
+}
