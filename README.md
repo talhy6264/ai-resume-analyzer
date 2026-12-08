@@ -39,7 +39,7 @@ ai-resume-analyzer/
 ├── requirements.txt              # Project dependencies
 └── README.md
 ```
-
+In Resume Analyzer the main difference is that we Search for a job too.
 ---
 
 ## 🚀 Quickstart Guide
